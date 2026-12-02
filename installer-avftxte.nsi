@@ -13,11 +13,11 @@ InstallDir "$LOCALAPPDATA\Programs\naiwaAVFTXTE"
 InstallDirRegKey HKCU "Software\naiwaAVFTXTE" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-VIProductVersion "0.6.50.1"
+VIProductVersion "0.6.50.2"
 VIAddVersionKey "ProductName" "naiwaAVFTXTE"
 VIAddVersionKey "ProductVersion" "0.6.50-preview"
 VIAddVersionKey "FileDescription" "naiwaAVFTXTE Setup"
-VIAddVersionKey "FileVersion" "0.6.50.1"
+VIAddVersionKey "FileVersion" "0.6.50.2"
 VIAddVersionKey "LegalCopyright" "W0Wsai / BongoCat contributors"
 Icon "${NAIWA_ICON}"
 UninstallIcon "${NAIWA_ICON}"
