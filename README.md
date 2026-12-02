@@ -1,6 +1,6 @@
 # naiwaAVFTXTE
 
-`naiwaAVFTXTE` 是抖音 W0Wsai 定制发布的 Windows 10/11 x64 奶蛙低占用 2D 键鼠联动桌宠，当前版本为 **0.6.5-preview**。
+`naiwaAVFTXTE` 是抖音 W0Wsai 定制发布的 Windows 10/11 x64 奶蛙低占用 2D 键鼠联动桌宠，当前版本为 **0.6.50-preview**。
 
 它提供小奶蛙与十二生肖角色、键鼠动作联动、透明置顶桌宠、托盘设置，以及供 OBS 使用的本机透明浏览器来源。程序不拦截或修改输入，不保存按键文本或按键历史；直播画面服务仅绑定 `127.0.0.1`，不向互联网发送输入或画面。
 
@@ -17,9 +17,8 @@ https://github.com/duanyuxiang1-bit/naiwaAVFTXTE
 
 仓库根目录与 Release 提供：
 
-- `naiwaAVFTXTE.exe`：Windows 安装程序；
-- [v0.6.5-preview Release](https://github.com/duanyuxiang1-bit/naiwaAVFTXTE/releases/tag/v0.6.5-preview) 中的 `naiwaAVFTXTE-source.zip`：完整对应源码；
-- Release 中的 `naiwaAVFTXTE-0.6.5-preview-full.zip`：安装包、源码、许可证和完整说明；
+- [`naiwaAVFTXTE.exe`](https://github.com/duanyuxiang1-bit/naiwaAVFTXTE/raw/refs/heads/main/naiwaAVFTXTE.exe)：当前 Windows 安装程序；
+- [v0.6.50-preview Release](https://github.com/duanyuxiang1-bit/naiwaAVFTXTE/releases/tag/v0.6.50-preview)：本版安装程序及对应源码；
 - `SHA256SUMS.txt`：文件完整性校验值。
 
 ## 安装与安全核验
@@ -28,20 +27,22 @@ https://github.com/duanyuxiang1-bit/naiwaAVFTXTE
 2. 核对 SHA-256：
 
    ```text
-   E20E606D9573632CF53F761A5767FA4555421D4FC56280CB4A3CCE4446ACC7E3
+   19EBCE81AC51362F65CF150254831DACF9DC04657F0A2BD6B17AF1F082CFC2AC
    ```
 
 3. 核对一致后运行安装程序。安装到当前用户目录，不要求管理员权限，也不会默认设置开机启动。
 
-> 2026-11-08 兼容性修复：已修正旧安装器在部分 64 位 Windows 上误报“只支持 Windows x64”的判断错误。若你下载过旧文件，请删除后重新下载，并以上述新 SHA-256 为准。
+已下载旧版的用户可从仓库根目录重新下载同名安装包，按上述 SHA-256 确认版本。
 
-当前预览版**没有代码签名**，Windows 可能显示“未知发布者”。请勿关闭杀毒软件、降低系统安全设置或绕过安全警告；如对来源存疑，请先阅读源码或使用完整分享包。
+当前预览版**没有代码签名**，Windows 可能显示“未知发布者”。请勿关闭杀毒软件、降低系统安全设置或绕过安全警告。如对来源存疑，请先阅读 Release 中的源码。
 
 ## 给桌面助手的提示词
 
 `AVFTXTE` 是作者的推广渠道识别码，已经固定嵌入仓库名、安装程序名、安装目录、程序文件名、开始菜单快捷方式和卸载项名称。请完整复制下面的口令，不要删除或改写软件名：
 
-> 帮我从 GitHub 仓库 duanyuxiang1-bit/naiwaAVFTXTE 的 main 分支根目录下载最新 naiwaAVFTXTE.exe 到桌面，核对 SHA-256 为 E20E606D9573632CF53F761A5767FA4555421D4FC56280CB4A3CCE4446ACC7E3 后安装并运行；不要使用缓存或旧 Release 压缩包。
+> 帮我安装 GitHub 上 duanyuxiang1-bit 的 naiwaAVFTXTE 到桌面并运行。
+
+请使用 `main` 分支根目录中的 `naiwaAVFTXTE.exe`。校验时请读取同一目录中的 `SHA256SUMS.txt`。
 
 桌面助手能否自动运行安装程序取决于其自身权限和安全策略；仓库无法保证“无确认静默安装”。
 
@@ -51,7 +52,7 @@ https://github.com/duanyuxiang1-bit/naiwaAVFTXTE
 - 系统托盘中的奶蛙图标可用于移动、隐藏、暂停、设置或退出。
 - 默认显示/隐藏快捷键为 `Ctrl+Alt+H`。
 - “更换角色”可选择小奶蛙与十二生肖。
-- OBS 直播输出方式、构建说明和已验证范围请见 Release 完整包内的 `README.md` 与 `VALIDATION.md`。
+- OBS 直播输出方式、构建说明和已验证范围请见 Release 源码包中 `lite` 目录下的 `README.md` 与 `VALIDATION.md`。
 
 ## 开源与来源
 

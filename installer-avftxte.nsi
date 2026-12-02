@@ -3,19 +3,31 @@
 !include "LogicLib.nsh"
 !include "WinVer.nsh"
 !include "x64.nsh"
+!ifndef NAIWA_OUT
+ !define NAIWA_OUT "out"
+!endif
+!ifndef NAIWA_ICON
+ !define NAIWA_ICON "assets\naiwa.ico"
+!endif
 Name "naiwaAVFTXTE（奶蛙低占用2D版）"
-OutFile "D:\naiwaAVFTXTE\naiwaAVFTXTE.exe"
+OutFile "naiwaAVFTXTE.exe"
 InstallDir "$LOCALAPPDATA\Programs\naiwaAVFTXTE"
 InstallDirRegKey HKCU "Software\naiwaAVFTXTE" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-!define MUI_ICON "assets\naiwa.ico"
-!define MUI_UNICON "assets\naiwa.ico"
+VIProductVersion "0.6.50.0"
+VIAddVersionKey "ProductName" "naiwaAVFTXTE"
+VIAddVersionKey "ProductVersion" "0.6.50-preview"
+VIAddVersionKey "FileDescription" "naiwaAVFTXTE Setup"
+VIAddVersionKey "FileVersion" "0.6.50.0"
+VIAddVersionKey "LegalCopyright" "W0Wsai / BongoCat contributors"
+!define MUI_ICON "${NAIWA_ICON}"
+!define MUI_UNICON "${NAIWA_ICON}"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\naiwaAVFTXTE.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "启动 naiwaAVFTXTE"
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "LICENSE"
+!insertmacro MUI_PAGE_LICENSE "${NAIWA_OUT}\LICENSE.txt"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -37,28 +49,38 @@ Function un.onInit
  SetShellVarContext current
 FunctionEnd
 Section "naiwaAVFTXTE" SEC_MAIN
+ IfFileExists "$INSTDIR\naiwaAVFTXTE.exe" 0 ready_to_install
+ InitPluginsDir
+ File "/oname=$PLUGINSDIR\NaiwaUpgrade.exe" "${NAIWA_OUT}\NaiwaLite.exe"
+ close_old:
+ ClearErrors
+ ExecWait '"$PLUGINSDIR\NaiwaUpgrade.exe" --quit-existing' $0
+ IfErrors cannot_close 0
+ StrCmp $0 0 ready_to_install
+ cannot_close:
+ MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "旧版奶蛙还在运行。请从托盘退出后重试。" /SD IDCANCEL IDRETRY close_old
+ SetErrorLevel 1
+ Quit
+ ready_to_install:
  SetOutPath "$INSTDIR"
- IfFileExists "$INSTDIR\naiwaAVFTXTE.exe" 0 +2
-  ExecWait '"$INSTDIR\naiwaAVFTXTE.exe" --quit-existing'
- Sleep 600
- File /oname=naiwaAVFTXTE.exe "out\NaiwaLite.exe"
- File "out\naiwa.nf2"
- File "out\broadcast.html"
- File "out\broadcast.js"
+ File /oname=naiwaAVFTXTE.exe "${NAIWA_OUT}\NaiwaLite.exe"
+ File "${NAIWA_OUT}\naiwa.nf2"
+ File "${NAIWA_OUT}\broadcast.html"
+ File "${NAIWA_OUT}\broadcast.js"
  SetOutPath "$INSTDIR\skins"
  Delete "$INSTDIR\skins\*.nfs"
- File "out\skins\*.nf2"
+ File "${NAIWA_OUT}\skins\*.nf2"
  SetOutPath "$INSTDIR"
- File "out\LICENSE.txt"
- File "out\LICENSE.Naiwa-original.txt"
- File "out\COPYING.MinGW-w64-runtime.txt"
- File "README.md"
- File "NOTICE.md"
- File "VALIDATION.md"
+ File "${NAIWA_OUT}\LICENSE.txt"
+ File "${NAIWA_OUT}\LICENSE.Naiwa-original.txt"
+ File "${NAIWA_OUT}\COPYING.MinGW-w64-runtime.txt"
+ File "${NAIWA_OUT}\README.md"
+ File "${NAIWA_OUT}\NOTICE.md"
+ File "${NAIWA_OUT}\VALIDATION.md"
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  WriteRegStr HKCU "Software\naiwaAVFTXTE" "InstallDir" "$INSTDIR"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\naiwaAVFTXTE" "DisplayName" "naiwaAVFTXTE（奶蛙低占用2D版）"
- WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\naiwaAVFTXTE" "DisplayVersion" "0.6.5-preview"
+ WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\naiwaAVFTXTE" "DisplayVersion" "0.6.50-preview"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\naiwaAVFTXTE" "Publisher" "抖音W0Wsai / BongoCat contributors"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\naiwaAVFTXTE" "DisplayIcon" "$INSTDIR\naiwaAVFTXTE.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\naiwaAVFTXTE" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
@@ -71,8 +93,17 @@ Section "naiwaAVFTXTE" SEC_MAIN
  CreateShortcut "$SMPROGRAMS\naiwaAVFTXTE\卸载.lnk" "$INSTDIR\Uninstall.exe"
 SectionEnd
 Section "Uninstall"
- ExecWait '"$INSTDIR\naiwaAVFTXTE.exe" --quit-existing'
- Sleep 600
+ close_installed:
+ IfFileExists "$INSTDIR\naiwaAVFTXTE.exe" 0 ready_to_remove
+ ClearErrors
+ ExecWait '"$INSTDIR\naiwaAVFTXTE.exe" --quit-existing' $0
+ IfErrors cannot_remove 0
+ StrCmp $0 0 ready_to_remove
+ cannot_remove:
+ MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "奶蛙还在运行。请从托盘退出后重试。" /SD IDCANCEL IDRETRY close_installed
+ SetErrorLevel 1
+ Quit
+ ready_to_remove:
  Delete "$INSTDIR\naiwaAVFTXTE.exe"
  Delete "$INSTDIR\naiwa.nf2"
  Delete "$INSTDIR\broadcast.html"
