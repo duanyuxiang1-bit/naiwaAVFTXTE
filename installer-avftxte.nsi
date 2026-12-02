@@ -1,8 +1,6 @@
 ﻿Unicode true
-!include "MUI2.nsh"
+Target amd64-unicode
 !include "LogicLib.nsh"
-!include "WinVer.nsh"
-!include "x64.nsh"
 !ifndef NAIWA_OUT
  !define NAIWA_OUT "out"
 !endif
@@ -15,52 +13,68 @@ InstallDir "$LOCALAPPDATA\Programs\naiwaAVFTXTE"
 InstallDirRegKey HKCU "Software\naiwaAVFTXTE" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
-VIProductVersion "0.6.50.0"
+VIProductVersion "0.6.50.1"
 VIAddVersionKey "ProductName" "naiwaAVFTXTE"
 VIAddVersionKey "ProductVersion" "0.6.50-preview"
 VIAddVersionKey "FileDescription" "naiwaAVFTXTE Setup"
-VIAddVersionKey "FileVersion" "0.6.50.0"
+VIAddVersionKey "FileVersion" "0.6.50.1"
 VIAddVersionKey "LegalCopyright" "W0Wsai / BongoCat contributors"
-!define MUI_ICON "${NAIWA_ICON}"
-!define MUI_UNICON "${NAIWA_ICON}"
-!define MUI_ABORTWARNING
-!define MUI_FINISHPAGE_RUN "$INSTDIR\naiwaAVFTXTE.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "启动 naiwaAVFTXTE"
-!insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "${NAIWA_OUT}\LICENSE.txt"
-!insertmacro MUI_PAGE_DIRECTORY
-!insertmacro MUI_PAGE_INSTFILES
-!insertmacro MUI_PAGE_FINISH
-!insertmacro MUI_UNPAGE_CONFIRM
-!insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "SimpChinese"
+Icon "${NAIWA_ICON}"
+UninstallIcon "${NAIWA_ICON}"
+LicenseText "本软件按 GNU AGPL v3 分发。请阅读下方许可证说明。" "下一步(&N)"
+LicenseData "${NAIWA_OUT}\LICENSE.txt"
+AutoCloseWindow false
+; Built-in pages keep the installer usable without a plug-ins folder.
+Page license
+Page directory
+Page instfiles
+UninstPage uninstConfirm
+UninstPage instfiles
+LoadLanguageFile "${NSISDIR}\Contrib\Language files\SimpChinese.nlf"
 Function .onInit
  SetShellVarContext current
- ${IfNot} ${AtLeastWin10}
+ ClearErrors
+ GetDLLVersion "$SYSDIR\kernel32.dll" $0 $1
+ IntOp $0 $0 >> 16
+ ${If} ${Errors}
+ ${OrIf} $0 < 10
   MessageBox MB_ICONSTOP "此版本需要 Windows 10/11 x64。"
   Abort
  ${EndIf}
- ${IfNot} ${RunningX64}
-  MessageBox MB_ICONSTOP "此版本只支持 Windows x64。"
-  Abort
- ${EndIf}
+FunctionEnd
+Function .onInstSuccess
+ IfSilent done
+ Exec '"$INSTDIR\naiwaAVFTXTE.exe"'
+ done:
 FunctionEnd
 Function un.onInit
  SetShellVarContext current
 FunctionEnd
 Section "naiwaAVFTXTE" SEC_MAIN
  IfFileExists "$INSTDIR\naiwaAVFTXTE.exe" 0 ready_to_install
- InitPluginsDir
- File "/oname=$PLUGINSDIR\NaiwaUpgrade.exe" "${NAIWA_OUT}\NaiwaLite.exe"
+ ClearErrors
+ GetTempFileName $R0 "$INSTDIR"
+ IfErrors cannot_prepare_upgrade
+ File "/oname=$R0" "${NAIWA_OUT}\NaiwaLite.exe"
+ IfErrors cannot_prepare_upgrade
  close_old:
  ClearErrors
- ExecWait '"$PLUGINSDIR\NaiwaUpgrade.exe" --quit-existing' $0
+ ExecWait '"$R0" --quit-existing' $0
  IfErrors cannot_close 0
- StrCmp $0 0 ready_to_install
+ StrCmp $0 0 close_done
  cannot_close:
  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "旧版奶蛙还在运行。请从托盘退出后重试。" /SD IDCANCEL IDRETRY close_old
+ Delete "$R0"
  SetErrorLevel 1
  Quit
+ cannot_prepare_upgrade:
+ StrCmp $R0 "" +2
+  Delete "$R0"
+ MessageBox MB_OK|MB_ICONSTOP "无法在安装目录中写入升级文件。请确认当前账户有该目录的写入权限。" /SD IDOK
+ SetErrorLevel 1
+ Quit
+ close_done:
+ Delete "$R0"
  ready_to_install:
  SetOutPath "$INSTDIR"
  File /oname=naiwaAVFTXTE.exe "${NAIWA_OUT}\NaiwaLite.exe"

@@ -18,7 +18,7 @@ https://github.com/duanyuxiang1-bit/naiwaAVFTXTE
 仓库根目录与 Release 提供：
 
 - [`naiwaAVFTXTE.exe`](https://github.com/duanyuxiang1-bit/naiwaAVFTXTE/raw/refs/heads/main/naiwaAVFTXTE.exe)：当前 Windows 安装程序；
-- [v0.6.50-preview Release](https://github.com/duanyuxiang1-bit/naiwaAVFTXTE/releases/tag/v0.6.50-preview)：本版安装程序及对应源码；
+- [v0.6.50-preview.1 Release](https://github.com/duanyuxiang1-bit/naiwaAVFTXTE/releases/tag/v0.6.50-preview.1)：安装器修复版及对应源码；
 - `SHA256SUMS.txt`：文件完整性校验值。
 
 ## 安装与安全核验
@@ -27,12 +27,12 @@ https://github.com/duanyuxiang1-bit/naiwaAVFTXTE
 2. 核对 SHA-256：
 
    ```text
-   19EBCE81AC51362F65CF150254831DACF9DC04657F0A2BD6B17AF1F082CFC2AC
+   667A0910A807A41C64C95A215D034BC978D0426FAA0FD998D342D0357436803E
    ```
 
 3. 核对一致后运行安装程序。安装到当前用户目录，不要求管理员权限，也不会默认设置开机启动。
 
-已下载旧版的用户可从仓库根目录重新下载同名安装包，按上述 SHA-256 确认版本。
+若遇到 `Can't initialize plug-ins directory`，请从仓库根目录重新下载同名安装包。修复包的文件版本为 `0.6.50.1`。安装完成后点击「关闭」，桌宠会启动。
 
 当前预览版**没有代码签名**，Windows 可能显示“未知发布者”。请勿关闭杀毒软件、降低系统安全设置或绕过安全警告。如对来源存疑，请先阅读 Release 中的源码。
 
